@@ -1,0 +1,25 @@
+/* ShopSmart theme */
+body {
+  background-color: #F0FDF4;
+  color: #1F2937;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+
+a { color: #15803D; }
+a:hover { color: #166534; }
+
+.navbar { background-color: #14532D; }
+.navbar-brand { font-weight: 700; letter-spacing: 0.5px; }
+.navbar-brand:focus { outline: none; }
+.brand-accent { color: #86EFAC; }
+.navbar .nav-link.active { border-bottom: 2px solid #86EFAC; }
+
+.btn-primary { background-color: #15803D; border-color: #15803D; }
+.btn-primary:hover,
+.btn-primary:active { background-color: #166534; border-color: #166534; }
+.btn-primary:focus { background-color: #166534; border-color: #166534; box-shadow: 0 0 0 0.25rem rgba(21, 128, 61, 0.4); }
+
+.site-footer { background-color: #14532D; color: #DCFCE7; margin-top: 3rem; }
