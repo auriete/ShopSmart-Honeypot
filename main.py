@@ -57,6 +57,10 @@ def fake_search():
 def support_form():
    return render_template('support.html')
 
+@app.route("/about")
+def about():
+    return render_template('about.html')
+
 @app.route("/terminal")
 def terminal():
    return render_template('/terminal.html')
