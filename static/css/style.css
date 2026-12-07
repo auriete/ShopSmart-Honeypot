@@ -48,3 +48,42 @@ h1, h2, h3, .display-5 { font-weight: 700; color: #14532D; }
 .product-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(20, 83, 45, 0.15); }
 .product-img { height: 140px; background: linear-gradient(135deg, #DCFCE7, #BBF7D0); border-radius: 0.25rem 0.25rem 0 0; }
 .product-price { color: #15803D; font-weight: 700; font-size: 1.15rem; }
+
+/* Header icons */
+.nav-icon { color: #fff; font-size: 1.25rem; padding: 0.5rem; }
+.nav-icon:hover { color: #86EFAC; }
+.navbar-toggler:focus { box-shadow: 0 0 0 0.15rem rgba(134, 239, 172, 0.5); }
+
+/* Home sections */
+.feature-icon { font-size: 2.2rem; color: #15803D; }
+.category-card { transition: transform 0.15s; }
+.category-card:hover { transform: translateY(-3px); }
+.category-img { height: 110px; background: linear-gradient(135deg, #DCFCE7, #BBF7D0); border-radius: 0.25rem 0.25rem 0 0; }
+
+/* Footer */
+.site-footer { padding-top: 3rem; padding-bottom: 1rem; }
+.site-footer a { color: #DCFCE7; text-decoration: none; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+
+/* Palette v2 */
+.brand-accent { color: #A3E635; }
+.navbar .nav-link.active { border-bottom-color: #FACC15; }
+.site-footer { background-color: #0B2B1E; }
+
+/* Yellow call-to-action button */
+.btn-accent { background-color: #FACC15; border-color: #FACC15; color: #0B2B1E; font-weight: 600; }
+.btn-accent:hover { background-color: #EAB308; border-color: #EAB308; color: #0B2B1E; }
+
+/* Home hero band */
+.hero { background: linear-gradient(135deg, #14532D 0%, #15803D 55%, #16A34A 100%); }
+.hero h1 { color: #fff; }
+.hero .lead { color: #DCFCE7; }
+
+/* Category tints: different shades of green plus yellow */
+.tint-1 { background: linear-gradient(135deg, #DCFCE7, #86EFAC); }
+.tint-2 { background: linear-gradient(135deg, #ECFCCB, #A3E635); }
+.tint-3 { background: linear-gradient(135deg, #CCFBF1, #5EEAD4); }
+.tint-4 { background: linear-gradient(135deg, #FEF9C3, #FACC15); }
+
+/* Guarantee icons in yellow circles (replaces the old .feature-icon rule) */
+.feature-icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: #FACC15; color: #14532D; font-size: 1.6rem; }

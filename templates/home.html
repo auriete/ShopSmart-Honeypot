@@ -9,15 +9,58 @@
 {% endblock %}
 
 {% block content %}
-    <div class="d-flex justify-content-center align-items-center flex-column text-center py-5" id="content-holder">
-
+    <div class="hero d-flex justify-content-center align-items-center flex-column text-center py-5" id="content-holder">
       <h1 class="display-5 mb-3">Smart tech for everyday life</h1>
       <p class="lead mb-4">Laptops, phones and accessories at fair prices.</p>
-
       <div>
-        <a class="btn btn-primary btn-lg" href="/products" role="button">Browse products</a>
-        <a class="btn btn-outline-primary btn-lg" href="/signup" role="button">Sign up</a>
+        <a class="btn btn-accent btn-lg" href="/products" role="button">Browse products</a>
+        <a class="btn btn-outline-light btn-lg" href="/signup" role="button">Sign up</a>
       </div>
-
     </div>
+
+    <section class="container py-5">
+      <h2 class="text-center mb-4">Shop by category</h2>
+      <div class="row g-4">
+        {% for c in [["Laptops", "Work and play on the go"], ["Phones", "The latest smartphones"], ["Audio", "Earbuds and speakers"], ["Accessories", "Chargers, cables and more"]] %}
+        <div class="col-6 col-lg-3">
+          <a href="/products" class="text-decoration-none">
+            <div class="card category-card h-100 border-0 shadow-sm text-center">
+              <div class="category-img tint-{{ loop.index }}"></div>
+              <div class="card-body">
+                <h5 class="card-title mb-1">{{ c[0] }}</h5>
+                <p class="small text-muted mb-0">{{ c[1] }}</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="bg-white py-5">
+      <div class="container">
+        <div class="row g-4 text-center">
+          <div class="col-6 col-lg-3">
+            <i class="bi bi-shield-check feature-icon"></i>
+            <h6 class="mt-2">Quality guaranteed</h6>
+            <p class="small text-muted mb-0">2-year warranty on every product.</p>
+          </div>
+          <div class="col-6 col-lg-3">
+            <i class="bi bi-truck feature-icon"></i>
+            <h6 class="mt-2">Free delivery</h6>
+            <p class="small text-muted mb-0">On orders over S$50.</p>
+          </div>
+          <div class="col-6 col-lg-3">
+            <i class="bi bi-arrow-repeat feature-icon"></i>
+            <h6 class="mt-2">30-day returns</h6>
+            <p class="small text-muted mb-0">Changed your mind? Send it back.</p>
+          </div>
+          <div class="col-6 col-lg-3">
+            <i class="bi bi-headset feature-icon"></i>
+            <h6 class="mt-2">Friendly support</h6>
+            <p class="small text-muted mb-0">Real people, ready to help.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 {% endblock %}

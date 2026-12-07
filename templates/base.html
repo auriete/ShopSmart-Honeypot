@@ -5,21 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}ShopSmart{% endblock %}</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}">
   {% block head %}{% endblock %}
 </head>
 
 <body class="position-relative">
-  <nav class="navbar navbar-expand-lg navbar-dark">
+  <nav class="navbar navbar-expand-xl navbar-dark">
     <div class="container-fluid">
-      <a class="navbar-brand" href="/">Shop<span class="brand-accent">Smart</span></a>
-      <div class="navbar-nav">
-        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">Home</a>
-        <a class="nav-link {% if request.path.startswith('/products') %}active{% endif %}" href="/products">Products</a>
-        <a class="nav-link {% if request.path.startswith('/about') %}active{% endif %}" href="/about">About us</a>
-        <a class="nav-link {% if request.path.startswith('/support') %}active{% endif %}" href="/support">Support</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <a class="navbar-brand position-absolute start-50 translate-middle-x m-0 d-flex align-items-center" href="/">
+        <img src="{{ url_for('static', filename='favicon.svg') }}" alt="" width="30" height="30" class="me-2">
+        <span>Shop<span class="brand-accent">Smart</span></span>
+      </a>
+
+      <div class="d-flex align-items-center ms-auto order-xl-last">
+        <a class="nav-icon" href="/products" aria-label="Search"><i class="bi bi-search"></i></a>
+        <a class="nav-icon" href="/signup" aria-label="Account"><i class="bi bi-person"></i></a>
+        <a class="nav-icon" href="#" aria-label="Cart"><i class="bi bi-cart3"></i></a>
       </div>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav">
+          <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">Home</a>
+          <a class="nav-link {% if request.path.startswith('/products') %}active{% endif %}" href="/products">Products</a>
+          <a class="nav-link {% if request.path.startswith('/about') %}active{% endif %}" href="/about">About us</a>
+          <a class="nav-link {% if request.path.startswith('/support') %}active{% endif %}" href="/support">Support</a>
+        </div>
+      </div>
+
     </div>
   </nav>
 
@@ -27,7 +46,52 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="site-footer text-center py-3">&copy; 2026 ShopSmart. All rights reserved.</footer>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5 class="text-white">Shop<span class="brand-accent">Smart</span></h5>
+          <p class="small">Smart tech for everyday life. Every product is covered by our quality guarantee.</p>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6 class="text-white">Shop</h6>
+          <ul class="list-unstyled small">
+            <li><a href="/products">Laptops</a></li>
+            <li><a href="/products">Phones</a></li>
+            <li><a href="/products">Audio</a></li>
+            <li><a href="/products">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6 class="text-white">Company</h6>
+          <ul class="list-unstyled small">
+            <li><a href="/about">About us</a></li>
+            <li><a href="/support">Support</a></li>
+            <li><a href="/signup">Sign up</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-white">Follow us</h6>
+          <div class="fs-4 mb-3">
+            <a href="#" class="me-3" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="me-3" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="me-3" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+          <h6 class="text-white">We accept</h6>
+          <div class="small">
+            <i class="bi bi-credit-card"></i> Cards &nbsp;
+            <i class="bi bi-bank"></i> Bank transfer &nbsp;
+            <i class="bi bi-wallet2"></i> E-wallets
+          </div>
+        </div>
+      </div>
+      <hr class="mt-4">
+      <p class="text-center small mb-0">&copy; 2026 ShopSmart. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>
