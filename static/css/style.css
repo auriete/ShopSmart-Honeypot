@@ -87,3 +87,19 @@ h1, h2, h3, .display-5 { font-weight: 700; color: #14532D; }
 
 /* Guarantee icons in yellow circles (replaces the old .feature-icon rule) */
 .feature-icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: #FACC15; color: #14532D; font-size: 1.6rem; }
+
+/* Footer v2 */
+.site-footer h5, .site-footer h6 { color: #fff; font-weight: 700; }
+.site-footer h6 { margin-bottom: 0.9rem; }
+.site-footer p, .site-footer li, .footer-bottom { color: #D1FAE5; }
+.site-footer a { color: #D1FAE5; text-decoration: none; }
+.site-footer a:hover { color: #A3E635; }
+.footer-brand { font-size: 1.6rem; }
+.footer-links li, .footer-contact li { margin-bottom: 0.45rem; }
+.footer-contact i { color: #A3E635; }
+.footer-social a { font-size: 1.6rem; margin-right: 0.9rem; }
+.footer-pay span { display: inline-block; margin: 0 0.8rem 0.4rem 0; color: #D1FAE5; }
+.footer-line { border-color: rgba(209, 250, 229, 0.2); margin: 2rem 0 1rem; }
+.footer-bottom { font-size: 0.9rem; }
+.footer-legal a { margin-left: 1.2rem; }
+.staff-link { opacity: 0.6; }

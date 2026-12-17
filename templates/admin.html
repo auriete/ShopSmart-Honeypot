@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4">Staff dashboard</h2>
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="bg-white rounded shadow-sm p-3"><div class="text-muted">Orders today</div><h3>42</h3></div></div>
+    <div class="col-6 col-lg-3"><div class="bg-white rounded shadow-sm p-3"><div class="text-muted">Revenue</div><h3>S$8,420</h3></div></div>
+    <div class="col-6 col-lg-3"><div class="bg-white rounded shadow-sm p-3"><div class="text-muted">Open tickets</div><h3>7</h3></div></div>
+    <div class="col-6 col-lg-3"><div class="bg-white rounded shadow-sm p-3"><div class="text-muted">Low stock items</div><h3>3</h3></div></div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="bg-white rounded shadow-sm p-3">
+        <h5>Recent orders</h5>
+        <table class="table table-sm mb-0">
+          <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>#10482</td><td>j.tan</td><td>S$1,299.00</td><td>Shipped</td></tr>
+            <tr><td>#10481</td><td>m.lim</td><td>S$149.00</td><td>Processing</td></tr>
+            <tr><td>#10480</td><td>a.ong</td><td>S$89.90</td><td>Delivered</td></tr>
+            <tr><td>#10479</td><td>r.koh</td><td>S$599.00</td><td>Refund requested</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="bg-white rounded shadow-sm p-3">
+        <h5>Internal notes</h5>
+        <ul class="mb-0">
+          <li>Old DB dump is still in <a href="/backup/">/backup/</a>. Delete after migration.</li>
+          <li>Supplier contracts moved to <a href="/vault/">/vault/</a>.</li>
+          <li>Reminder: rotate the admin password.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

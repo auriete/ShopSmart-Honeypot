@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template, Response
 import uuid
+import time
 import logging
 from datetime import datetime
 import json
@@ -60,6 +61,36 @@ def support_form():
 @app.route("/about")
 def about():
     return render_template('about.html')
+
+
+# ---- Fake staff portal (/staff/ and /admin/) ----
+# Wrong logins fail, 5 failures lock the IP out for 15 minutes (in memory),
+# and the canary credentials from secrets/credentials.txt open a fake dashboard.
+login_attempts = {}   # ip -> timestamps of failed attempts
+MAX_TRIES = 5
+LOCK_SECONDS = 15 * 60
+@app.route('/staff/', methods=['GET', 'POST'])
+@app.route('/admin/', methods=['GET', 'POST'])
+def staff_portal():
+    ip = request.remote_addr
+    now = time.time()
+    recent = [t for t in login_attempts.get(ip, []) if now - t < LOCK_SECONDS]
+    login_attempts[ip] = recent
+
+    if len(recent) >= MAX_TRIES:
+        return render_template('staff_login.html',
+                               error="Too many failed attempts. Please try again in 15 minutes.")
+
+    if request.method == 'POST':
+        username = request.form.get('username', '')
+        password = request.form.get('password', '')
+        if username and password and username in secrets and password in secrets:
+            login_attempts[ip] = []
+            return render_template('admin.html')   # canary hit: logger records it in "secrets"
+        login_attempts[ip].append(now)
+        return render_template('staff_login.html', error="Invalid username or password.")
+
+    return render_template('staff_login.html')
 
 @app.route("/terminal")
 def terminal():
