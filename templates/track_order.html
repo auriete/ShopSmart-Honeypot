@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="bg-white p-4 rounded shadow-sm">
+        <h2 class="mb-1">Track your order</h2>
+        <p class="text-muted">Enter your order number to see its status.</p>
+
+        <form method="get" action="/track-order" id="track-order">
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" name="order" id="order" placeholder="e.g. 10482">
+            <button class="btn btn-primary" type="submit">Track</button>
+          </div>
+        </form>
+
+        {% if error %}
+        <div class="alert alert-danger py-2">{{ error }}</div>
+        {% endif %}
+
+        {% if order %}
+        <div class="border rounded p-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <strong>Order #{{ order }}</strong>
+            <span class="badge bg-success">{{ status }}</span>
+          </div>
+          <hr>
+          <div>Customer: {{ customer }}</div>
+          <div>Item: {{ item }}</div>
+          <div>Total: S${{ '%.2f'|format(total) }}</div>
+          <div>Delivery: Singapore, 2 to 4 working days</div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -92,6 +92,58 @@ def staff_portal():
 
     return render_template('staff_login.html')
 
+
+# ---- Fake order tracker (/track-order) ----
+# Order numbers 10400-10482 "exist". Details come from the number itself, so the
+# same number always gives the same answer. Everything here is invented.
+TRACK_ITEMS = ["AeroBook 14 Laptop", "Nova X Smartphone", "PulseBuds Earbuds", "ChargeHub 65W",
+               "ViewPro 27 Monitor", "KeyForge Keyboard", "SwiftMouse Wireless", "StreamCam HD", "TabLite 11 Tablet"]
+TRACK_PRICES = [1299.00, 899.00, 129.00, 49.90, 349.00, 119.00, 39.90, 79.00, 449.00]
+TRACK_STATUS = ["Processing", "Packed", "Shipped", "Out for delivery", "Delivered"]
+TRACK_NAMES = ["j.tan", "m.lim", "a.ong", "r.koh", "s.lee", "d.chua", "k.ng", "p.goh", "t.wong", "l.yeo"]
+TRACK_KNOWN = {   # same as the staff dashboard
+    10482: ("j.tan", "AeroBook 14 Laptop", 1299.00, "Shipped"),
+    10481: ("m.lim", "PulseBuds Earbuds", 149.00, "Processing"),
+    10480: ("a.ong", "KeyForge Keyboard", 89.90, "Delivered"),
+    10479: ("r.koh", "Nova X Smartphone", 599.00, "Refund requested"),
+}
+
+def fake_order(n):
+    if n in TRACK_KNOWN:
+        return TRACK_KNOWN[n]
+    i = n % 9
+    return (TRACK_NAMES[n % 10], TRACK_ITEMS[i], TRACK_PRICES[i], TRACK_STATUS[(n // 3) % 5])
+
+track_lookups = {}   # ip -> timestamps of recent lookups
+TRACK_MAX = 20
+TRACK_WINDOW = 5 * 60
+
+@app.route('/track-order')
+def track_order():
+    raw = request.args.get('order', '').strip().lstrip('#')
+    if not raw:
+        return render_template('track_order.html')
+
+    # Blue team control: rate limit lookups per address (every request is still logged)
+    ip = request.remote_addr
+    now = time.time()
+    recent = [t for t in track_lookups.get(ip, []) if now - t < TRACK_WINDOW]
+    if len(recent) >= TRACK_MAX:
+        track_lookups[ip] = recent
+        return render_template('track_order.html',
+                               error="Too many lookups. Please try again in a few minutes.")
+    recent.append(now)
+    track_lookups[ip] = recent
+
+    # Only digits are ever shown back, so attacker text is never echoed into the page.
+    if raw.isascii() and raw.isdigit() and 10400 <= int(raw) <= 10482:
+        name, item, total, status = fake_order(int(raw))
+        return render_template('track_order.html', order=raw, customer=name,
+                               item=item, total=total, status=status)
+    return render_template('track_order.html',
+                           error="We couldn't find that order. Please check the number and try again.")
+
+
 @app.route("/terminal")
 def terminal():
    return render_template('/terminal.html')
