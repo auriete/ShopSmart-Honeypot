@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}ShopSmart - About us{% endblock %}
+
+{% block content %}
+<div class="container py-4" id="content-holder">
+    <div class="text-center mb-5">
+        <h1 class="mb-3">About ShopSmart</h1>
+        <p class="lead mx-auto" style="max-width:640px;">We started ShopSmart to make buying technology simple: fair prices, clear specs and support that actually helps.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+                <h5 class="card-title">Fair prices</h5>
+                <p class="card-text text-muted">We work directly with suppliers, so you pay less for the same quality gear.</p>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+                <h5 class="card-title">Clear information</h5>
+                <p class="card-text text-muted">Every product has honest specifications, so you know what you're buying.</p>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+                <h5 class="card-title">Real support</h5>
+                <p class="card-text text-muted">Our team helps with orders, accounts and technical questions.</p>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded shadow-sm auth-card p-4 text-center">
+        <h2 class="h4">Got a question?</h2>
+        <p class="text-muted mb-3">We're happy to help.</p>
+        <a href="/support" class="btn btn-primary">Contact support</a>
+    </div>
+</div>
+{% endblock %}
